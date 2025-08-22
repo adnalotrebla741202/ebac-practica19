@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        
+    </style>
+
+    <title>Práctica 19</title>
+
+</head>
+<body>
+
+    <script>
+
+        /* 
+            1.Arrow Functions (ejercicio 1).
+              Crea una función de flecha libre que tenga alguna funcionalidad útil e imprime su resultado en consola.
+        */
+
+        // Función promedio de 3 números
+        const average = (a, b, c) => (a + b + c) / 3;
+
+        console.log("1.Arrow Functions.");
+        console.log("\n");
+        console.log(average(8, 9, 10));
+        console.log(average(5, 6, 7));
+        console.log("\n\n\n\n\n");
+
+
+
+
+
+        /* 
+            2.Arrow Functions (ejercicio 2).
+              Crea una función de flecha que calcule el área de un triángulo y la imprima en consola.
+        */
+
+        const triangleArea = (base, height) => (base * height) / 2;
+
+        console.log("2.Arrow Functions.");
+        console.log("\n");
+        console.log(triangleArea(4, 5));
+        console.log(triangleArea(8, 4));
+        console.log("\n\n\n\n\n");
+
+
+
+
+
+        /* 
+            3.Arrow Functions + Default Parameters + Template Literals.
+              Crea una función de flecha que acepte dos parámetros, el primero el nombre de un usuario que será un 
+              string y el segundo llamado hasAccont que será un booleano que tendrá como default parameter el valor de 
+              false. La función revisará si el usuario tiene cuenta, si hasAccount viene como false, imprimirá en 
+              consola un string con el siguiente texto "el usuario userName, no tiene cuenta"; si se le pasa un valor 
+              true entonces imprimirá, "El usuario userName puede acceder a la app".
+        */
+
+        const checkAccount = (userName, hasAccount = false) => 
+        {
+            if (!hasAccount) 
+            {
+                console.log(`El usuario ${userName}, no tiene cuenta.`);
+            } 
+            else 
+            {
+                console.log(`El usuario ${userName} puede acceder a la app.`);
+            }
+        }
+
+        console.log("3.Arrow Functions + Default Parameters + Template Literals.");
+        console.log("\n");
+
+        checkAccount("Juan"); // El usuario Juan, no tiene cuenta.
+        checkAccount("María", true); // El usuario María puede acceder a la app.
+        console.log("\n\n\n\n\n");
+
+
+
+
+
+        /*
+            4.Destructuring.
+              Crea un objeto y un array, haz destructuring de sus propiedades o elementos e imprime en consola 2 valores 
+              de cada uno.
+        */
+
+        // Creando un objeto
+        const person = 
+        {
+            name: 'Juan',
+            age: 30,
+            city: 'Madrid'
+        };
+
+        // Creando un array
+        const colors = ['rojo', 'verde', 'azul', 'amarillo'];
+
+        // Destructuring del objeto
+        const { name, age, city } = person;
+
+        // Destructuring del array
+        const [color1, color2, color3, color4] = colors;
+
+        // Imprimiendo los valores en consola
+        console.log("4.Destructuring.");
+        console.log("\n");
+        console.log(`Nombre: ${name}, Edad: ${age}`);
+        console.log(`Color 1: ${color1}, Color 2: ${color2}`);
+        console.log("\n\n\n\n\n");
+
+
+
+
+
+        /*
+            5.Spread Operator.
+              Concatena con spread el array dado en un array nuevo que tenga elementos existentes.
+              Agrega las propiedades del objeto dado a otro objeto que contenga propiedades
+
+              const arr = [false, 14, "Copiame con spread ", "⚽"];
+
+
+
+              const obj = {
+
+              message: "Copiame con spread!",
+
+              emoji: "🌮",
+
+              canBeCopied: true,
+
+              }
+        */
+
+        // Array existente
+        const existingArray = [1, 2, 3];
+
+        // Concatenar el nuevo array usando spread
+        const arr = [false, 14, "Copiame con spread ", "⚽"];
+        const newArray = [...arr, ...existingArray];
+
+        console.log("5.Spread Operator.");
+        console.log("\n");
+
+        console.log(newArray); // [false, 14, "Copiame con spread ", "⚽", 1, 2, 3]
+
+        // Objeto existente
+        const existingObject = 
+        {
+            title: "Título existente",
+        };
+
+        // Agregar propiedades del objeto dado a otro objeto
+        const obj = 
+        {
+            message: "Copiame con spread!",
+            emoji: "🌮",
+            canBeCopied: true,
+        };
+
+        const newObject = { ...obj, ...existingObject };
+
+        console.log(newObject);
+
+        /* 
+            {
+                message: "Copiame con spread!",
+                emoji: "🌮",
+                canBeCopied: true,
+                title: "Título existente"
+            }
+        */
+
+    </script>
+
+</body>
+</html>
